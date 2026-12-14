@@ -2,14 +2,18 @@
 <?php
 // vim: :set filetype=php tabstop=4 shiftwidth=4 autoindent smartindent:
 
-// If the firewall hasn't started yet, don't do anything.
-if (file_exists("/var/run/firewalld.safemode")) {
-	print "Firewall not started. Ignoring\n";
-	exit;
-}
-
-// This adds a network, or networks, to the trusted zone.
+// This adds a network, or networks, to a zone.
 // Used by 'preconfigured'
+
+function firewall_addnetwork_mark_done($token) {
+	if (!is_string($token) || !preg_match('/^[a-f0-9]{32}$/', $token)) {
+		return;
+	}
+	$path = "/var/run/fw-addnetwork-".$token.".done";
+	if (file_put_contents($path, "ok") !== false) {
+		chmod($path, 0644);
+	}
+}
 
 // Make sure we have a param
 if (empty($argv[1])) {
@@ -24,10 +28,20 @@ if (!is_array($settings)) {
 	throw new \Exception("Invalid param");
 }
 
-//sleep added to test filrewall wizard issue
+$doneToken = null;
+if (isset($settings['done'])) {
+	$doneToken = $settings['done'];
+	unset($settings['done']);
+}
 if (isset($settings['sleep'])) {
 	unset($settings['sleep']);
-	sleep(10);
+}
+
+// If the firewall hasn't started yet, don't do anything.
+if (file_exists("/var/run/firewalld.safemode")) {
+	print "Firewall not started. Ignoring\n";
+	firewall_addnetwork_mark_done($doneToken);
+	exit;
 }
 
 // ///////////////////////////////////// //
@@ -125,4 +139,6 @@ foreach ($settings as $zonename => $zone) {
 if ($needsreload) {
 	$driver->commit();
 }
+
+firewall_addnetwork_mark_done($doneToken);
 

@@ -657,6 +657,16 @@ class Firewall extends \FreePBX_Helpers implements \BMO {
 
 		// Do I have any params?
 		$contents = "";
+		$doneToken = null;
+		if ($hookname === 'addnetwork') {
+			// The wizard continues as soon as this returns, so the hook must
+			// signal when iptables has actually been updated.
+			if (!is_array($params)) {
+				$params = array();
+			}
+			$doneToken = bin2hex(random_bytes(16));
+			$params['done'] = $doneToken;
+		}
 		if ($params) {
 			// Oh. I do. If it's an array, json encode and base64
 			if (is_array($params)) {
@@ -709,6 +719,24 @@ class Firewall extends \FreePBX_Helpers implements \BMO {
 		if (!$deleted) {
 			throw new \Exception("Hook file '$filename' was not picked up by Incron after 10 seconds. Is it not running?");
 		}
+
+		if ($hookname === 'addnetwork') {
+			$doneFile = "/var/run/fw-addnetwork-".$doneToken.".done";
+			set_time_limit(90);
+			$remaining = 120;
+			$finished = false;
+			while ($remaining--) {
+				if (file_exists($doneFile)) {
+					$finished = true;
+					break;
+				}
+				usleep(500000);
+			}
+			if (!$finished) {
+				throw new \Exception("Hook addnetwork did not finish. Timed out waiting for '$doneFile'.");
+			}
+		}
+
 		return true;
 	}
 
@@ -1527,7 +1555,7 @@ class Firewall extends \FreePBX_Helpers implements \BMO {
 				}
 				$nets[$thishost] = "trusted";
 				$this->setConfig("networkmaps", $nets);
-				return $this->runHook('addnetwork', array('trusted' => array($thishost),'sleep'=>1));
+				return $this->runHook('addnetwork', array('trusted' => array($thishost)));
 			case "addthisnetwork":
 				$thisnet = $this->detectNetwork();
 				$nets = $this->getConfig("networkmaps");
@@ -1536,7 +1564,7 @@ class Firewall extends \FreePBX_Helpers implements \BMO {
 				}
 				$nets[$thisnet] = "trusted";
 				$this->setConfig("networkmaps", $nets);
-				return $this->runHook('addnetwork', array('trusted' => array($thisnet),'sleep'=>1));
+				return $this->runHook('addnetwork', array('trusted' => array($thisnet)));
 			case "updateinterfaces":
 				// Extract our interfaces
 				$ints = @json_decode($_REQUEST['ints'], true);

@@ -11,6 +11,9 @@ class Iptables {
 
 	private $wlock = "";
 
+	// Networks to install into fpbxnets before the first-run reject rule is reachable.
+	private $primedNetworks = array();
+
 	public function __construct() {
 		if (version_compare(\PHP_VERSION, '5.6') >= 0) {
 			$this->wlock = "-w5 -W10000";
@@ -94,7 +97,21 @@ class Iptables {
 
 	// Root process
 	public function addNetworkToZone($zone = false, $network = false, $cidr = false) {
+		$current = $this->getCurrentIptables();
+		$wasConfigured = $this->isConfigured($current['ipv4']);
+		if (!$wasConfigured) {
+			$this->primedNetworks[] = array('zone' => $zone, 'network' => $network, 'cidr' => $cidr);
+		}
+
 		$this->checkFpbxFirewall();
+
+		// First-time load already inserted this network before fpbxlogdrop.
+		if (!$wasConfigured) {
+			if (!filter_var($network, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV4) && !filter_var($network, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6)) {
+				throw new \Exception("Not an IP address $network");
+			}
+			return 0;
+		}
 
 		// Make sure this zone exists
 		$this->checkTarget("zone-$zone");
@@ -1348,6 +1365,27 @@ class Iptables {
 		return;
 	}
 
+	private function installPrimedNetworks() {
+		if (empty($this->primedNetworks)) {
+			return;
+		}
+		foreach ($this->primedNetworks as $net) {
+			if (filter_var($net['network'], \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6)) {
+				$ipvers = 6;
+			} elseif (filter_var($net['network'], \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV4)) {
+				$ipvers = 4;
+			} else {
+				continue;
+			}
+			$this->addRule('fpbxnets', array(
+				"src" => $net['network']."/".$net['cidr'],
+				"jump" => "zone-".$net['zone'],
+				"ipvers" => $ipvers,
+			));
+		}
+		$this->primedNetworks = array();
+	}
+
 	private function loadDefaultRules($f2b_rules) {
 		// create lefilter ipset
 		exec('ipset create -exist lefilter bitmap:port range 80-65535 timeout 60');
@@ -1378,6 +1416,9 @@ class Iptables {
 			$this->checkTarget($name);
 			if (!empty($val)) {
 				foreach ($val as $entry) {
+					if ($name === 'fpbxfirewall' && isset($entry['jump']) && $entry['jump'] === 'fpbxlogdrop') {
+						$this->installPrimedNetworks();
+					}
 					$this->addRule($name, $entry);
 				}
 			}
