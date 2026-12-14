@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 06:28-0400\n"
+"POT-Creation-Date: 2026-12-14 01:52-0500\n"
 "PO-Revision-Date: 2023-11-18 17:01+0000\n"
 "Last-Translator: Szymon Wysokinski <szymon.wysokinski@sqspolska.pl>\n"
 "Language-Team: Polish <http://weblate.freepbx.org/projects/freepbx/firewall/"
@@ -647,7 +647,7 @@ msgstr ""
 msgid "Delete Custom Whitelist"
 msgstr ""
 
-#: Firewall.class.php:1836
+#: Firewall.class.php:1864
 msgid "Delete Selected"
 msgstr ""
 
@@ -949,7 +949,7 @@ msgstr ""
 msgid "Firewall advance settings updated succefully"
 msgstr ""
 
-#: Api/Gql/Firewall.php:69 Firewall.class.php:1793
+#: Api/Gql/Firewall.php:69 Firewall.class.php:1821
 msgid "Firewall can not be disabled"
 msgstr ""
 
@@ -1203,7 +1203,7 @@ msgid ""
 "further information."
 msgstr ""
 
-#: Firewall.class.php:2580
+#: Firewall.class.php:2608
 msgid "Interface"
 msgstr ""
 
@@ -1231,7 +1231,7 @@ msgstr ""
 msgid "Internet"
 msgstr ""
 
-#: Firewall.class.php:2577 views/intrusion_detection.php:45
+#: Firewall.class.php:2605 views/intrusion_detection.php:45
 #: views/intrusion_detection.php:188 views/page.about.php:64
 msgid "Intrusion Detection"
 msgstr ""
@@ -1241,11 +1241,11 @@ msgstr ""
 msgid "Intrusion Detection Service"
 msgstr ""
 
-#: Firewall.class.php:1645
+#: Firewall.class.php:1673
 msgid "Intrusion Detection Service Disabled"
 msgstr ""
 
-#: Firewall.class.php:1645
+#: Firewall.class.php:1673
 msgid ""
 "Intrusion Detection Service will not be run on boot. Please, enable this "
 "service using the link below."
@@ -1495,7 +1495,7 @@ msgstr ""
 msgid "NTP"
 msgstr ""
 
-#: Firewall.class.php:2578
+#: Firewall.class.php:2606
 msgid "Network"
 msgstr ""
 
@@ -1697,7 +1697,7 @@ msgstr ""
 msgid "Preconfigured"
 msgstr ""
 
-#: Firewall.class.php:1178
+#: Firewall.class.php:1206
 msgid "Preparing settings. Please wait a while."
 msgstr ""
 
@@ -1827,11 +1827,11 @@ msgstr ""
 msgid "Removed %s from Blacklist."
 msgstr ""
 
-#: Firewall.class.php:1843
+#: Firewall.class.php:1871
 msgid "Reset"
 msgstr ""
 
-#: Firewall.class.php:2581 views/page.about.php:54 views/view.smart.php:3
+#: Firewall.class.php:2609 views/page.about.php:54 views/view.smart.php:3
 msgid "Responsive Firewall"
 msgstr ""
 
@@ -1959,12 +1959,12 @@ msgstr ""
 msgid "Sangoma Smart Firewall is now enabled!"
 msgstr ""
 
-#: Firewall.class.php:1835 Firewall.class.php:1844 views/modal.customsvc.php:37
+#: Firewall.class.php:1863 Firewall.class.php:1872 views/modal.customsvc.php:37
 #: views/view.advanced_customrules.php:69 views/view.customsvc.php:43
 msgid "Save"
 msgstr ""
 
-#: Firewall.class.php:1838
+#: Firewall.class.php:1866
 msgid "Save Intrusion Detection"
 msgstr ""
 
@@ -2024,7 +2024,7 @@ msgstr ""
 msgid "Set the trusted host, default is true"
 msgstr ""
 
-#: Firewall.class.php:2579 views/page.about.php:51
+#: Firewall.class.php:2607 views/page.about.php:51
 msgid "Settings"
 msgstr ""
 
@@ -2246,7 +2246,7 @@ msgid ""
 "Save button."
 msgstr ""
 
-#: Firewall.class.php:804
+#: Firewall.class.php:832
 #, php-format
 msgid ""
 "The client machine you are using to manage this server (<tt>%s</tt>) is "
@@ -2630,7 +2630,7 @@ msgstr ""
 msgid "Unban All"
 msgstr ""
 
-#: Console/Firewall.class.php:194 Firewall.class.php:1358
+#: Console/Firewall.class.php:194 Firewall.class.php:1386
 msgid "Unknown"
 msgstr ""
 
@@ -2643,7 +2643,7 @@ msgstr ""
 msgid "Unknown interface '%s' provided"
 msgstr ""
 
-#: Firewall.class.php:1837
+#: Firewall.class.php:1865
 msgid "Update Interfaces"
 msgstr ""
 
@@ -2769,7 +2769,7 @@ msgid ""
 "for an interface."
 msgstr ""
 
-#: Firewall.class.php:805
+#: Firewall.class.php:833
 msgid "You can add the host automatically here."
 msgstr ""
 
